@@ -17,3 +17,9 @@ h1 { font-size: 24px; }
 .lesson-subject { font-weight: 600; }
 .lesson-meta { color: #5B6270; font-size: 13.5px; }
 .empty { color: #5B6270; padding: 16px; }
+
+/* Карточки в цвет предмета (как в шаге 4) */
+.lesson-card { border: none; border-left: 5px solid var(--subject-color, #C9CED6);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--subject-color) 22%, white) 0%,
+    color-mix(in srgb, var(--subject-color) 10%, white) 45%, #FFFFFF 100%); }
+.lesson-num { background: #FFFFFF; border: 1px solid #E3E6EB; color: var(--subject-color); }

@@ -1,0 +1,60 @@
+/* Шаг 08 · Бронирование аудиторий. Мобильная вёрстка по умолчанию, шире 720px — две колонки. */
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #F4F5F7; color: #15171C; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 16px; background: #fff; border-bottom: 1px solid #E3E6EB;
+}
+.top h1 { font-size: 20px; margin: 0; }
+/* :not([hidden]) обязателен: собственный display перебил бы атрибут hidden,
+   потому что стили автора сильнее стандартного правила браузера [hidden] { display: none } */
+#user-box:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.role { background: #EEF2FF; color: #2D5BE3; border-radius: 6px; padding: 2px 8px; font-weight: 600; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h2 { font-size: 18px; margin: 16px 0 10px; }
+
+.grid-2:not([hidden]) { display: grid; gap: 16px; }
+@media (min-width: 720px) { .grid-2:not([hidden]) { grid-template-columns: 1fr 1fr; } }
+
+.panel { background: #fff; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px; }
+.panel h2 { margin-top: 0; }
+label { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+input, select, textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 9px 10px;
+  border: 1px solid #DCE0E6; border-radius: 8px; font: inherit; background: #fff;
+}
+.form-row { display: grid; gap: 0 12px; }
+@media (min-width: 720px) { .form-row { grid-template-columns: 1fr 1fr 1fr; } }
+
+.btn { border: none; background: #2D5BE3; color: #fff; border-radius: 8px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn:hover { background: #2349BD; }
+.btn-light { background: #F1F3F6; color: #15171C; }
+.btn-light:hover { background: #E3E6EB; }
+.btn-ok { background: #1E8E4E; }
+.btn-ok:hover { background: #18733F; }
+.btn-no { background: #C93A3A; }
+.btn-no:hover { background: #A82F2F; }
+
+.error { color: #C93A3A; font-weight: 600; margin: 6px 0; }
+.success { color: #1E8E4E; font-weight: 600; margin: 6px 0; }
+
+.list { display: grid; gap: 10px; }
+@media (min-width: 720px) { .list { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); } }
+.empty { color: #5B6270; }
+
+/* Карточка заявки: цветная полоска слева = статус */
+.booking { background: #fff; border: 1px solid #E3E6EB; border-left: 5px solid var(--status-color); border-radius: 12px; padding: 12px 14px; }
+.booking-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
+.booking p { margin: 4px 0; font-size: 14px; }
+.muted { color: #5B6270; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.actions input { flex: 1 1 160px; margin: 0; }
+
+/* Статусы различаются цветом и плашкой, а не только текстом */
+.status-new      { --status-color: #E0A31B; }
+.status-approved { --status-color: #1E8E4E; }
+.status-rejected { --status-color: #C93A3A; }
+.badge { font-size: 12px; color: #fff; background: var(--status-color); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }

@@ -1,0 +1,28 @@
+{
+	"folders": [
+		{
+			"path": "../index"
+		},
+		{
+			"path": "../Новая папка (2)"
+		},
+		{
+			"path": "../Новая папка (3)"
+		},
+		{
+			"path": "../MusicPlayer"
+		},
+		{
+			"path": "../лю"
+		},
+		{
+			"path": "../люю"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Новая папка (2)"
+	}
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронирование аудиторий · КИТиС</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <h1>Бронирование аудиторий</h1>
+    <div id="user-box" hidden>
+      <span id="user-name"></span>
+      <span id="user-role" class="role"></span>
+      <button id="logout-btn" class="btn btn-light" type="button">Выйти</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Гость: вход и регистрация ===== -->
+    <section id="guest-view" class="grid-2" hidden>
+      <form id="login-form" class="panel" novalidate>
+        <h2>Вход</h2>
+        <label>E-mail <input id="login-email" type="email" autocomplete="email"></label>
+        <label>Пароль <input id="login-password" type="password" autocomplete="current-password"></label>
+        <p id="login-error" class="error" hidden></p>
+        <button class="btn" type="submit">Войти</button>
+      </form>
+
+      <form id="reg-form" class="panel" novalidate>
+        <h2>Регистрация</h2>
+        <label>ФИО <input id="reg-fio" type="text" autocomplete="name"></label>
+        <label>Телефон <input id="reg-phone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel"></label>
+        <label>E-mail <input id="reg-email" type="email" autocomplete="email"></label>
+        <label>Пароль (не короче 6 символов) <input id="reg-password" type="password" autocomplete="new-password"></label>
+        <p id="reg-error" class="error" hidden></p>
+        <p id="reg-success" class="success" hidden>Аккаунт создан, можно войти.</p>
+        <button class="btn" type="submit">Зарегистрироваться</button>
+      </form>
+    </section>
+
+    <!-- ===== Студент: форма заявки + свои заявки ===== -->
+    <section id="student-view" hidden>
+      <form id="booking-form" class="panel" novalidate>
+        <h2>Новая заявка</h2>
+        <div class="form-row">
+          <label>Аудитория
+            <select id="b-room">
+              <option value="">— выберите —</option>
+              <option>104</option><option>105</option><option>201</option><option>403</option><option>109м</option>
+            </select>
+          </label>
+          <label>Дата <input id="b-date" type="date"></label>
+          <label>Пара
+            <select id="b-pair">
+              <option value="">— выберите —</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            </select>
+          </label>
+        </div>
+        <label>Цель <input id="b-purpose" type="text" placeholder="Например: репетиция защиты проекта"></label>
+        <p id="booking-error" class="error" hidden></p>
+        <p id="booking-success" class="success" hidden>Заявка отправлена.</p>
+        <button class="btn" type="submit">Отправить заявку</button>
+      </form>
+
+      <h2>Мои заявки</h2>
+      <div id="my-bookings" class="list"></div>
+    </section>
+
+    <!-- ===== Админ: все заявки ===== -->
+    <section id="admin-view" hidden>
+      <h2>Все заявки</h2>
+      <p id="admin-message" class="error" hidden></p>
+      <div id="all-bookings" class="list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
